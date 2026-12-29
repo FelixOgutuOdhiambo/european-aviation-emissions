@@ -1,60 +1,49 @@
-# ✈️ European Aviation CO₂ Emissions Analytics
+# European Aviation CO₂ Emissions Analytics
 
-## 📌 Overview
-End-to-end aviation emissions analytics solution built on **Microsoft Fabric**, analyzing CO₂ trends, flight activity, and efficiency across European markets.
-
----
-
-## 🏗️ Architecture
-
-
-Notebook → Lakehouse → SQL → Semantic Model → Power BI
-
----
-
-## 📊 Dashboard Preview
+End-to-end emissions analytics on **Microsoft Fabric**: ingest EUROCONTROL data, model it in a lakehouse, and explore CO₂, flight activity and efficiency across European states in Power BI.
 
 ![EU Aviation CO₂ Dashboard](dashboards/screenshots/eu_co2_image.png)
 
----
+## At a glance
 
-## 📊 Key Metrics
+| Metric | Value |
+|---|---|
+| Period | 2010–2025, monthly, by state |
+| Flights analysed | ~135 million |
+| CO₂ quantified | ~2.8 billion tonnes |
+| Average CO₂ per flight | ~20.93 tonnes |
 
-- **CO₂ Emissions:** ~2.8B tonnes  
-- **Flights:** ~135M  
-- **CO₂ per Flight:** ~20.93  
+Values are for the full dataset; dashboard filters change them.
 
-> ⚠️ Values are dynamic and vary based on dashboard filters
+## Key insights
 
----
+- Emissions fell sharply in 2020 (COVID) and recovered strongly from 2021.
+- Activity and emissions peak in the summer months.
+- CO₂ per flight varies widely by country, pointing to fleet and stage-length differences.
 
-## 🔍 Key Insights
+## Architecture
 
-- Emissions dropped sharply in 2020 (COVID)  
-- Strong recovery post-2021  
-- Peak activity during summer months  
-- Efficiency varies across countries  
+```
+EUROCONTROL CSVs → PySpark notebook → Fabric Lakehouse → SQL → Semantic model → Power BI
+```
 
----
+| Folder | What's in it |
+|---|---|
+| `src/` | Ingestion, enrichment (country reference data), transformation, lakehouse writer |
+| `notebooks/` | Fabric extraction notebook |
+| `models/` | Semantic model |
+| `dashboards/` | Power BI report and screenshots |
+| `docs/` | Architecture, pipeline, data sources and use cases |
 
-## ⚙️ Tech Stack
+## Data sources
 
-- Microsoft Fabric  
-- PySpark  
-- SQL  
-- Power BI  
+- [EUROCONTROL CO₂ emissions by state](https://www.eurocontrol.int/performance/data/download/csv) (2010–2025)
+- [REST Countries](https://restcountries.com/) for country, region and population enrichment
 
----
+## Why it matters
 
-## 🧠 Value
+Supports network planning, fleet decisions and sustainability reporting (for example CORSIA and EU ETS context).
 
-Supports:
-- Network planning  
-- Fleet optimization  
-- Sustainability tracking  
+**Stack:** Microsoft Fabric · PySpark · SQL · Power BI
 
----
-
-## 👤 Author
-
-Felix Ogutu Odhiambo
+**Author:** [Felix Ogutu Odhiambo](https://www.linkedin.com/in/felixogutuodhiambo/), Data Ecosystem Specialist, aviation
